@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Big Reveal — Home Divide</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #F6F3EE;
+    --white: #FFFDF9;
+    --clay: #C4714A;
+    --clay-light: #F5E8DF;
+    --clay-dark: #8A4A2F;
+    --teal: #3A7A7C;
+    --teal-light: #DFF0F1;
+    --teal-dark: #245A5C;
+    --ink: #2A2118;
+    --ink-muted: #6B5E52;
+    --ink-faint: #B0A396;
+    --border: #E2D9D0;
+    --radius: 14px;
+    --shadow: 0 2px 16px rgba(42,33,24,0.07);
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 2rem 1rem 4rem;
+  }
+
+  .container { max-width: 900px; margin: 0 auto; }
+
+  .header { text-align: center; margin-bottom: 2.5rem; }
+
+  .eyebrow {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 0.75rem;
+  }
+
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 600;
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+  }
+
+  .subtitle {
+    font-size: 15px;
+    color: var(--ink-muted);
+    line-height: 1.6;
+  }
+
+  /* Summary bar */
+  .summary-row {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    align-items: center;
+  }
+
+  .summary-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    box-shadow: var(--shadow);
+  }
+
+  .summary-card.a { border-top: 3px solid var(--clay); }
+  .summary-card.b { border-top: 3px solid var(--teal); }
+
+  .summary-name {
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    margin-bottom: 0.75rem;
+  }
+  .summary-card.a .summary-name { color: var(--clay-dark); }
+  .summary-card.b .summary-name { color: var(--teal-dark); }
+
+  .summary-stats { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .stat-item {}
+  .stat-value {
+    font-family: 'Fraunces', serif;
+    font-size: 1.75rem;
+    font-weight: 600;
+    line-height: 1;
+  }
+  .summary-card.a .stat-value { color: var(--clay); }
+  .summary-card.b .stat-value { color: var(--teal); }
+
+  .stat-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--ink-faint);
+    margin-top: 3px;
+  }
+
+  .vs-badge {
+    text-align: center;
+    font-family: 'Fraunces', serif;
+    font-size: 1.25rem;
+    color: var(--ink-faint);
+    font-weight: 600;
+  }
+
+  /* Balance bar */
+  .balance-section {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow);
+  }
+
+  .balance-label {
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--ink-muted);
+    margin-bottom: 0.75rem;
+  }
+
+  .bar-wrap {
+    display: flex;
+    height: 18px;
+    border-radius: 100px;
+    overflow: hidden;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    margin-bottom: 0.5rem;
+  }
+
+  .bar-a {
+    background: var(--clay);
+    transition: width 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    border-radius: 100px 0 0 100px;
+  }
+
+  .bar-b {
+    background: var(--teal);
+    transition: width 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    border-radius: 0 100px 100px 0;
+    margin-left: auto;
+  }
+
+  .bar-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  .balance-verdict {
+    text-align: center;
+    margin-top: 0.75rem;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink-muted);
+  }
+
+  /* Side by side lists */
+  .lists-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  @media (max-width: 600px) {
+    .lists-row { grid-template-columns: 1fr; }
+    .summary-row { grid-template-columns: 1fr; }
+    .vs-badge { display: none; }
+  }
+
+  .person-col {}
+
+  .col-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 1rem;
+  }
+
+  .col-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .col-dot.a { background: var(--clay); }
+  .col-dot.b { background: var(--teal); }
+
+  .col-title {
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+
+  .task-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.9rem 1rem;
+    margin-bottom: 0.6rem;
+    box-shadow: var(--shadow);
+    animation: fadeUp 0.3s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .task-name {
+    font-weight: 500;
+    font-size: 14px;
+    margin-bottom: 5px;
+  }
+
+  .task-meta { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  .tag {
+    font-size: 11px;
+    color: var(--ink-muted);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 2px 8px;
+    border-radius: 100px;
+  }
+
+  .empty-col {
+    background: var(--white);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    padding: 2rem;
+    text-align: center;
+    font-size: 13px;
+    color: var(--ink-faint);
+  }
+
+  .no-data-msg {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--ink-muted);
+  }
+
+  .no-data-msg h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .no-data-msg p { font-size: 14px; line-height: 1.6; }
+
+  .reset-btn {
+    margin-top: 2rem;
+    display: block;
+    text-align: center;
+    font-size: 13px;
+    color: var(--ink-faint);
+    cursor: pointer;
+    background: none;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    text-decoration: underline;
+  }
+  .reset-btn:hover { color: var(--ink-muted); }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="eyebrow">Home Divide</div>
+    <h1>The big reveal</h1>
+    <p class="subtitle">Here's how the household work is currently divided between you.</p>
+  </div>
+
+  <div id="mainContent"></div>
+</div>
+
+<script>
+  const tasksA = JSON.parse(localStorage.getItem('hd_tasks_A') || '[]');
+  const tasksB = JSON.parse(localStorage.getItem('hd_tasks_B') || '[]');
+
+  const totalMinsA = tasksA.reduce((s, t) => s + (t.time || 0), 0);
+  const totalMinsB = tasksB.reduce((s, t) => s + (t.time || 0), 0);
+  const grandTotal = totalMinsA + totalMinsB;
+
+  function escHtml(s) {
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function pct(val, total) {
+    if (!total) return 50;
+    return Math.round((val / total) * 100);
+  }
+
+  function verdict(pA, pB) {
+    const diff = Math.abs(pA - pB);
+    if (diff < 5) return 'Pretty even — nice work!';
+    if (diff < 15) return pA > pB ? 'Person A is doing a bit more' : 'Person B is doing a bit more';
+    if (diff < 30) return pA > pB ? 'Person A is carrying more of the load' : 'Person B is carrying more of the load';
+    return pA > pB ? 'Person A is doing significantly more' : 'Person B is doing significantly more';
+  }
+
+  function taskCard(t, delay) {
+    return `<div class="task-card" style="animation-delay:${delay}ms">
+      <div class="task-name">${escHtml(t.name)}</div>
+      <div class="task-meta">
+        ${t.freq ? `<span class="tag">${escHtml(t.freq)}</span>` : ''}
+        ${t.time ? `<span class="tag">${t.time} mins/week</span>` : ''}
+      </div>
+    </div>`;
+  }
+
+  const noData = !tasksA.length && !tasksB.length;
+
+  if (noData) {
+    document.getElementById('mainContent').innerHTML = `
+      <div class="no-data-msg">
+        <h2>No tasks saved yet</h2>
+        <p>Each person needs to add and save their tasks on their own page first, then come back here to compare.</p>
+      </div>`;
+  } else {
+    const pA = pct(totalMinsA, grandTotal);
+    const pB = pct(totalMinsB, grandTotal);
+
+    document.getElementById('mainContent').innerHTML = `
+      <div class="summary-row">
+        <div class="summary-card a">
+          <div class="summary-name">Person A</div>
+          <div class="summary-stats">
+            <div class="stat-item">
+              <div class="stat-value">${tasksA.length}</div>
+              <div class="stat-label">Tasks</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value">${totalMinsA}</div>
+              <div class="stat-label">Mins/week</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value">${(totalMinsA/60).toFixed(1)}</div>
+              <div class="stat-label">Hrs/week</div>
+            </div>
+          </div>
+        </div>
+        <div class="vs-badge">vs</div>
+        <div class="summary-card b">
+          <div class="summary-name">Person B</div>
+          <div class="summary-stats">
+            <div class="stat-item">
+              <div class="stat-value">${tasksB.length}</div>
+              <div class="stat-label">Tasks</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value">${totalMinsB}</div>
+              <div class="stat-label">Mins/week</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value">${(totalMinsB/60).toFixed(1)}</div>
+              <div class="stat-label">Hrs/week</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="balance-section">
+        <div class="balance-label">Time split</div>
+        <div class="bar-wrap">
+          <div class="bar-a" style="width:${pA}%"></div>
+          <div class="bar-b" style="width:${pB}%"></div>
+        </div>
+        <div class="bar-labels">
+          <span style="color:var(--clay-dark);font-weight:500">A — ${pA}%</span>
+          <span style="color:var(--teal-dark);font-weight:500">B — ${pB}%</span>
+        </div>
+        <div class="balance-verdict">${verdict(pA, pB)}</div>
+      </div>
+
+      <div class="lists-row">
+        <div class="person-col">
+          <div class="col-header">
+            <div class="col-dot a"></div>
+            <div class="col-title">Person A's tasks</div>
+          </div>
+          ${tasksA.length
+            ? tasksA.map((t, i) => taskCard(t, i * 60)).join('')
+            : '<div class="empty-col">No tasks saved</div>'}
+        </div>
+        <div class="person-col">
+          <div class="col-header">
+            <div class="col-dot b"></div>
+            <div class="col-title">Person B's tasks</div>
+          </div>
+          ${tasksB.length
+            ? tasksB.map((t, i) => taskCard(t, i * 60)).join('')
+            : '<div class="empty-col">No tasks saved</div>'}
+        </div>
+      </div>
+
+      <button class="reset-btn" onclick="resetAll()">Clear all data and start over</button>
+    `;
+  }
+
+  function resetAll() {
+    if (confirm('This will delete all saved tasks. Are you sure?')) {
+      ['hd_tasks_A','hd_tasks_B','hd_saved_A','hd_saved_B'].forEach(k => localStorage.removeItem(k));
+      location.reload();
+    }
+  }
+</script>
+</body>
+</html>

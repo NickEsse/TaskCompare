@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Tasks — Home Divide</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #F2F5FA;
+    --warm-white: #F9FBFF;
+    --teal: #3A7A7C;
+    --teal-light: #DFF0F1;
+    --teal-dark: #245A5C;
+    --ink: #182028;
+    --ink-muted: #526070;
+    --ink-faint: #A0B0BC;
+    --border: #D4E0E8;
+    --green: #4A7C5A;
+    --green-light: #E2EEE6;
+    --radius: 14px;
+    --shadow: 0 2px 16px rgba(18,32,40,0.08);
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 2rem 1rem 4rem;
+  }
+
+  .header { text-align: center; margin-bottom: 2.5rem; }
+
+  .person-badge {
+    display: inline-block;
+    background: var(--teal);
+    color: var(--warm-white);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 1rem;
+  }
+
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2rem, 5vw, 2.8rem);
+    font-weight: 600;
+    line-height: 1.15;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+  }
+
+  .subtitle {
+    font-size: 15px;
+    color: var(--ink-muted);
+    max-width: 380px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  .container { max-width: 560px; margin: 0 auto; }
+
+  .add-form {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: var(--shadow);
+  }
+
+  .form-title {
+    font-family: 'Fraunces', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 1.25rem;
+    color: var(--ink);
+  }
+
+  .field { margin-bottom: 1rem; }
+
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--ink-muted);
+    margin-bottom: 6px;
+  }
+
+  input, select {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: var(--ink);
+    background: var(--cream);
+    outline: none;
+    transition: border-color 0.15s;
+  }
+
+  input:focus, select:focus {
+    border-color: var(--teal);
+    background: var(--warm-white);
+  }
+
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+  .add-btn {
+    width: 100%;
+    padding: 12px;
+    background: var(--teal);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+    margin-top: 0.25rem;
+  }
+  .add-btn:hover { background: var(--teal-dark); }
+  .add-btn:active { transform: scale(0.98); }
+
+  .tasks-section { margin-bottom: 1.5rem; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+  }
+
+  .section-label {
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--ink-muted);
+  }
+
+  .task-count {
+    font-size: 12px;
+    background: var(--teal-light);
+    color: var(--teal-dark);
+    padding: 3px 10px;
+    border-radius: 100px;
+    font-weight: 500;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 2.5rem 1rem;
+    color: var(--ink-faint);
+    background: var(--warm-white);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    font-size: 14px;
+  }
+
+  .task-card {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem 1.25rem;
+    margin-bottom: 0.75rem;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    animation: slideIn 0.2s ease;
+  }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .task-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--teal);
+    margin-top: 5px;
+    flex-shrink: 0;
+  }
+
+  .task-info { flex: 1; }
+  .task-name { font-weight: 500; font-size: 15px; margin-bottom: 4px; }
+
+  .task-meta { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  .tag {
+    font-size: 12px;
+    color: var(--ink-muted);
+    background: var(--cream);
+    border: 1px solid var(--border);
+    padding: 2px 9px;
+    border-radius: 100px;
+  }
+
+  .delete-btn {
+    background: none;
+    border: none;
+    color: var(--ink-faint);
+    cursor: pointer;
+    font-size: 18px;
+    line-height: 1;
+    padding: 2px;
+    border-radius: 4px;
+    transition: color 0.15s;
+    flex-shrink: 0;
+  }
+  .delete-btn:hover { color: #c0392b; }
+
+  .totals-bar {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .total-item { text-align: center; }
+  .total-value {
+    font-family: 'Fraunces', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--teal);
+  }
+  .total-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--ink-muted);
+    margin-top: 2px;
+  }
+
+  .done-btn {
+    width: 100%;
+    padding: 16px;
+    background: var(--green);
+    color: white;
+    border: none;
+    border-radius: var(--radius);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+    letter-spacing: 0.02em;
+  }
+  .done-btn:hover { background: #3a6449; }
+  .done-btn:active { transform: scale(0.99); }
+  .done-btn:disabled { background: var(--ink-faint); cursor: not-allowed; }
+
+  .privacy-note {
+    text-align: center;
+    font-size: 12px;
+    color: var(--ink-faint);
+    margin-top: 0.75rem;
+  }
+
+  .saved-msg {
+    display: none;
+    text-align: center;
+    font-size: 14px;
+    color: var(--green);
+    font-weight: 500;
+    padding: 1rem;
+    background: var(--green-light);
+    border-radius: var(--radius);
+    margin-top: 1rem;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="person-badge">Person B</div>
+    <h1>Your household tasks</h1>
+    <p class="subtitle">Add everything you currently do at home. Your partner won't see this until you both compare.</p>
+  </div>
+
+  <div class="add-form">
+    <div class="form-title">Add a task</div>
+    <div class="field">
+      <label>Task name</label>
+      <input type="text" id="taskName" placeholder="e.g. Vacuuming, grocery shopping…" />
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label>Frequency</label>
+        <select id="taskFreq">
+          <option value="">Select…</option>
+          <option value="Daily">Daily</option>
+          <option value="Every few days">Every few days</option>
+          <option value="Weekly">Weekly</option>
+          <option value="Fortnightly">Fortnightly</option>
+          <option value="Monthly">Monthly</option>
+          <option value="Occasionally">Occasionally</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Time (mins/week)</label>
+        <input type="number" id="taskTime" placeholder="e.g. 30" min="1" />
+      </div>
+    </div>
+    <button class="add-btn" onclick="addTask()">+ Add task</button>
+  </div>
+
+  <div class="tasks-section">
+    <div class="section-header">
+      <span class="section-label">Your tasks</span>
+      <span class="task-count" id="taskCount">0 tasks</span>
+    </div>
+    <div id="taskList">
+      <div class="empty-state">No tasks yet — add your first one above</div>
+    </div>
+  </div>
+
+  <div class="totals-bar" id="totalsBar" style="display:none">
+    <div class="total-item">
+      <div class="total-value" id="totalTasks">0</div>
+      <div class="total-label">Tasks</div>
+    </div>
+    <div class="total-item">
+      <div class="total-value" id="totalMins">0</div>
+      <div class="total-label">Mins / week</div>
+    </div>
+    <div class="total-item">
+      <div class="total-value" id="totalHrs">0</div>
+      <div class="total-label">Hours / week</div>
+    </div>
+  </div>
+
+  <button class="done-btn" id="doneBtn" onclick="saveTasks()" disabled>
+    I'm done — save my tasks
+  </button>
+  <p class="privacy-note">Your tasks are saved privately to this device</p>
+
+  <div class="saved-msg" id="savedMsg">
+    Tasks saved! Wait for your partner to finish, then open the Compare page together.
+  </div>
+</div>
+
+<script>
+  const PERSON = 'B';
+  let tasks = JSON.parse(localStorage.getItem('hd_tasks_' + PERSON) || '[]');
+
+  function render() {
+    const list = document.getElementById('taskList');
+    const count = document.getElementById('taskCount');
+    const doneBtn = document.getElementById('doneBtn');
+    const totalsBar = document.getElementById('totalsBar');
+
+    count.textContent = tasks.length + (tasks.length === 1 ? ' task' : ' tasks');
+    doneBtn.disabled = tasks.length === 0;
+
+    if (tasks.length === 0) {
+      list.innerHTML = '<div class="empty-state">No tasks yet — add your first one above</div>';
+      totalsBar.style.display = 'none';
+      return;
+    }
+
+    totalsBar.style.display = 'flex';
+    const totalMins = tasks.reduce((s, t) => s + (t.time || 0), 0);
+    document.getElementById('totalTasks').textContent = tasks.length;
+    document.getElementById('totalMins').textContent = totalMins;
+    document.getElementById('totalHrs').textContent = (totalMins / 60).toFixed(1);
+
+    list.innerHTML = tasks.map((t, i) => `
+      <div class="task-card">
+        <div class="task-dot"></div>
+        <div class="task-info">
+          <div class="task-name">${escHtml(t.name)}</div>
+          <div class="task-meta">
+            ${t.freq ? `<span class="tag">${escHtml(t.freq)}</span>` : ''}
+            ${t.time ? `<span class="tag">${t.time} mins/week</span>` : ''}
+          </div>
+        </div>
+        <button class="delete-btn" onclick="deleteTask(${i})" title="Remove">×</button>
+      </div>
+    `).join('');
+  }
+
+  function addTask() {
+    const name = document.getElementById('taskName').value.trim();
+    const freq = document.getElementById('taskFreq').value;
+    const time = parseInt(document.getElementById('taskTime').value) || 0;
+    if (!name) { document.getElementById('taskName').focus(); return; }
+    tasks.push({ name, freq, time });
+    document.getElementById('taskName').value = '';
+    document.getElementById('taskFreq').value = '';
+    document.getElementById('taskTime').value = '';
+    document.getElementById('taskName').focus();
+    render();
+  }
+
+  function deleteTask(i) {
+    tasks.splice(i, 1);
+    render();
+  }
+
+  function saveTasks() {
+    localStorage.setItem('hd_tasks_' + PERSON, JSON.stringify(tasks));
+    localStorage.setItem('hd_saved_' + PERSON, 'true');
+    document.getElementById('savedMsg').style.display = 'block';
+    document.getElementById('doneBtn').textContent = 'Saved!';
+    document.getElementById('doneBtn').style.background = '#4A7C5A';
+  }
+
+  function escHtml(s) {
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  document.getElementById('taskName').addEventListener('keydown', e => {
+    if (e.key === 'Enter') addTask();
+  });
+
+  render();
+</script>
+</body>
+</html>
